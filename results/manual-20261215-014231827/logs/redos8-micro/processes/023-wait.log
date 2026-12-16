@@ -1,0 +1,7 @@
+["docker", "wait", "practice2-ffmpeg-speech-audio-2730dd9988d6"]
+exit code 0; 0.844s
+--- stdout ---
+0
+
+--- stderr ---
+

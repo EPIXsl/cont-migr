@@ -1,0 +1,7 @@
+["docker", "container", "rm", "--force", "b137f9519e4739db7dd5ef18335710b58b4e6787137c14bba9bacb366058c07e"]
+exit code 0; 0.172s
+--- stdout ---
+b137f9519e4739db7dd5ef18335710b58b4e6787137c14bba9bacb366058c07e
+
+--- stderr ---
+

@@ -1,0 +1,7 @@
+["docker", "image", "inspect", "--format", "{\"id\":{{json .Id}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}},\"repo_digests\":{{json (index . \"RepoDigests\")}}}", "redos8-current-base:provided"]
+exit code 0; 0.078s
+--- stdout ---
+{"id":"sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878","size_bytes":864068105,"os":"linux","architecture":"amd64","repo_digests":["redos8-current-base@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878"]}
+
+--- stderr ---
+

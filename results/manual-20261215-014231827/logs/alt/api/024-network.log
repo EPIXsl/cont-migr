@@ -1,0 +1,7 @@
+["docker", "network", "inspect", "--format", "{{.Id}} {{index .Labels \"org.practice2.run\"}}", "practice2-net-286c67ac6838"]
+exit code 0; 0.109s
+--- stdout ---
+7cdec6a8e184b3936af6bdd7014ed7d261da2ebb3d0e815f58509cce0f4ca2c9 286c67ac6838
+
+--- stderr ---
+

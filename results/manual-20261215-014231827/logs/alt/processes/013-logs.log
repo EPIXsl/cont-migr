@@ -1,0 +1,7 @@
+["docker", "logs", "practice2-ffmpeg-missing-63e567cae7f1"]
+exit code 0; 0.094s
+--- stdout ---
+
+--- stderr ---
+ffmpeg not found on PATH
+

@@ -1,0 +1,7 @@
+["docker", "image", "inspect", "--format", "{\"id\":{{json .Id}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}},\"repo_digests\":{{json (index . \"RepoDigests\")}}}", "registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80"]
+exit code 0; 0.172s
+--- stdout ---
+{"id":"sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80","size_bytes":11968820,"os":"linux","architecture":"amd64","repo_digests":["registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80"]}
+
+--- stderr ---
+

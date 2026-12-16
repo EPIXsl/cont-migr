@@ -1,0 +1,43 @@
+["docker", "build", "--progress=plain", "-t", "practice2-processes:87fe7055b0e0", "--build-arg", "BASE_IMAGE=redos8-current-base:provided", "-f", "C:\\practice2\\apps\\processes\\Dockerfile", "--target", "processes", "C:\\practice2\\apps\\processes"]
+exit code 0; 0.922s
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 670B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/redos8-current-base:provided
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 63B done
+#4 DONE 0.0s
+
+#5 [processes 1/3] FROM docker.io/library/redos8-current-base:provided@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878
+#5 resolve docker.io/library/redos8-current-base:provided@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878 0.0s done
+#5 DONE 0.0s
+
+#6 [processes 2/3] WORKDIR /app
+#6 CACHED
+
+#7 [processes 3/3] COPY app.py child_worker.py ./
+#7 CACHED
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:bc6dc63c23dbddcd36555e584feeea4a727d6a280562c03a830a2c32d01f3d61 done
+#8 exporting config sha256:6d932cdc6f845d30bb7a30a24ffdb66434e45b694a331068514f2e86c56516bc done
+#8 exporting attestation manifest sha256:9025f629b1ed344cf9cd253d9af1da12245c47bae581d54cb752c46eea9488a3 0.0s done
+#8 exporting manifest list sha256:66ab82df7841f6cedc551f713f3c6d3319b8bc08e9526faf11d8b95c96c49dcc 0.0s done
+#8 naming to docker.io/library/practice2-processes:87fe7055b0e0 done
+#8 unpacking to docker.io/library/practice2-processes:87fe7055b0e0
+#8 unpacking to docker.io/library/practice2-processes:87fe7055b0e0 0.0s done
+#8 DONE 0.2s
+

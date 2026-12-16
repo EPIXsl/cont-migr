@@ -1,0 +1,7 @@
+["docker", "network", "create", "--label", "org.practice2.run=7fd146771c2a", "--internal", "practice2-net-7fd146771c2a"]
+exit code 0; 0.140s
+--- stdout ---
+042f8bdab690f121c623a68b2fd38e1f50bea90126875eeb4f0ba7a8b110e5ef
+
+--- stderr ---
+

@@ -1,0 +1,7 @@
+["docker", "container", "inspect", "--format", "{{.Id}} {{index .Config.Labels \"org.practice2.run\"}}", "practice2-ffmpeg-speech-audio-87fe7055b0e0"]
+exit code 0; 0.110s
+--- stdout ---
+016d776a16a87127e3551a59e24d42fbd332fae8989f18a729c73a0939f361a9 87fe7055b0e0
+
+--- stderr ---
+

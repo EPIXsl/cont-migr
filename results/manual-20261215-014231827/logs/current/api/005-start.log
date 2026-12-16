@@ -1,0 +1,7 @@
+["docker", "start", "practice2-api-487494e3a39d"]
+exit code 0; 0.594s
+--- stdout ---
+practice2-api-487494e3a39d
+
+--- stderr ---
+

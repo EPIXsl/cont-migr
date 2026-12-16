@@ -1,0 +1,6 @@
+["docker", "logs", "practice2-processes-sigterm-63e567cae7f1"]
+exit code 0; 0.109s
+--- stdout ---
+
+--- stderr ---
+

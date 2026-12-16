@@ -1,0 +1,7 @@
+["docker", "wait", "practice2-processes-sigterm-2730dd9988d6"]
+exit code 0; 0.219s
+--- stdout ---
+0
+
+--- stderr ---
+

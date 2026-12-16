@@ -1,0 +1,7 @@
+["docker", "container", "inspect", "--format", "{{.Id}} {{index .Config.Labels \"org.practice2.run\"}}", "practice2-processes-sigterm-87fe7055b0e0"]
+exit code 0; 0.094s
+--- stdout ---
+f8e5df4d66abfeb20714e60d2a25bb0b1a092293a25d86e849274e6e66d09afb 87fe7055b0e0
+
+--- stderr ---
+

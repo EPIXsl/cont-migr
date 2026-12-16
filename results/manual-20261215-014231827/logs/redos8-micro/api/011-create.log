@@ -1,0 +1,7 @@
+["docker", "create", "--pull=never", "--label", "org.practice2.run=7fd146771c2a", "--name", "practice2-tls-7fd146771c2a", "--read-only", "--user", "10001", "--network", "practice2-net-7fd146771c2a", "--network-alias", "tls-server", "practice2-tls-fixture:7fd146771c2a"]
+exit code 0; 0.250s
+--- stdout ---
+bf6db078bbf89c06a222a7fd382bfb685913a69064f7f782a0c32dc7a2dc6173
+
+--- stderr ---
+

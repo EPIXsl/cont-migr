@@ -1,0 +1,7 @@
+["docker", "image", "inspect", "--format", "{\"id\":{{json .Id}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}},\"repo_digests\":{{json (index . \"RepoDigests\")}}}", "practice2-processes-audio:2730dd9988d6"]
+exit code 0; 0.156s
+--- stdout ---
+{"id":"sha256:019f4e2f09be586ade098e56eadc2b988d66f67efcfb7fb94a069515f2e45804","size_bytes":450048222,"os":"linux","architecture":"amd64","repo_digests":["practice2-processes-audio@sha256:019f4e2f09be586ade098e56eadc2b988d66f67efcfb7fb94a069515f2e45804"]}
+
+--- stderr ---
+

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+/Distroless/
+/received-materials/
+/.transcription-cache/
+/.stage5-tools/
+*.tar
+*.tar.gz
+*.zip
+/results/local-*/

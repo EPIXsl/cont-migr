@@ -1,0 +1,7 @@
+["docker", "image", "inspect", "--format", "{\"id\":{{json .Id}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}},\"repo_digests\":{{json (index . \"RepoDigests\")}}}", "registry.red-soft.ru/redos8c/ubi-micro:practice-pinned"]
+exit code 0; 0.125s
+--- stdout ---
+{"id":"sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4","size_bytes":105018412,"os":"linux","architecture":"amd64","repo_digests":["registry.red-soft.ru/redos8c/ubi-micro@sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4"]}
+
+--- stderr ---
+

@@ -1,0 +1,7 @@
+**
+!runtimes/collect.py
+!apps/api/app.py
+!apps/api/certs/ca.pem
+!apps/native/main.cpp
+!apps/processes/app.py
+!apps/processes/child_worker.py

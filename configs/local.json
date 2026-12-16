@@ -1,0 +1,14 @@
+{
+  "runtime": "docker",
+  "timeouts": {"build": 600, "ready": 30, "test": 30},
+  "environments": [
+    {"id": "current", "base_image": "redos8-current-base:provided", "required": true},
+    {"id": "redos8-micro", "base_image": "registry.red-soft.ru/redos8c/ubi-micro:practice-pinned", "required": false, "dockerfile": "runtimes/redos/Dockerfile"},
+    {"id": "alt", "base_image": "registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80", "required": false, "dockerfile": "runtimes/alt/Dockerfile"}
+  ],
+  "apps": [
+    {"id": "api", "context": "apps/api", "dockerfile": "Dockerfile", "profile": "api"},
+    {"id": "native", "context": "apps/native", "dockerfile": "Dockerfile", "profile": "native"},
+    {"id": "processes", "context": "apps/processes", "dockerfile": "Dockerfile", "profile": "processes"}
+  ]
+}

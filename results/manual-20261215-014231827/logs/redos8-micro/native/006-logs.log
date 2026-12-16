@@ -1,0 +1,7 @@
+["docker", "logs", "practice2-native-87dcb5d1b5ad"]
+exit code 0; 0.125s
+--- stdout ---
+n=512 threads=2 checksum=268435456
+
+--- stderr ---
+

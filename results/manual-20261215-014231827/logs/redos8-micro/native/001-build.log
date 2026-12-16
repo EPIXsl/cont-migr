@@ -1,0 +1,59 @@
+["docker", "build", "--progress=plain", "-t", "practice2-native:87dcb5d1b5ad", "--build-arg", "BASE_IMAGE=registry.red-soft.ru/redos8c/ubi-micro:practice-pinned", "-f", "C:\\practice2\\runtimes\\redos\\Dockerfile", "--target", "native", "C:\\practice2"]
+exit code 0; 1.813s
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.21kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/redos8-current-base:provided
+#2 DONE 0.0s
+
+#3 [internal] load metadata for registry.red-soft.ru/redos8c/ubi-micro:practice-pinned
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [target-base 1/1] FROM registry.red-soft.ru/redos8c/ubi-micro:practice-pinned@sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4
+#5 resolve registry.red-soft.ru/redos8c/ubi-micro:practice-pinned@sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4
+#5 resolve registry.red-soft.ru/redos8c/ubi-micro:practice-pinned@sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4 0.1s done
+#5 DONE 0.1s
+
+#6 [native-files 1/5] FROM docker.io/library/redos8-current-base:provided@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878
+#6 resolve docker.io/library/redos8-current-base:provided@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878 0.1s done
+#6 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 1.58kB 0.0s done
+#4 DONE 0.0s
+
+#7 [native-files 2/5] RUN dnf -y install gcc-c++-13.3.1-3.red80 && dnf clean all
+#7 CACHED
+
+#8 [native-files 3/5] COPY runtimes/collect.py /collect.py
+#8 CACHED
+
+#9 [native-files 4/5] COPY apps/native/main.cpp /tmp/main.cpp
+#9 CACHED
+
+#10 [native-files 5/5] RUN g++ -O2 -std=c++17 -Wall -Wextra -fopenmp /tmp/main.cpp -o /tmp/app2_native_cpu     && readelf -h -l -d -V --wide /tmp/app2_native_cpu     && PRACTICE_BASE_LIBRARIES=libgcc_s.so.1 python3 /collect.py native /native
+#10 CACHED
+
+#11 [native 1/1] COPY --from=native-files /native/ /
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:87cf74f94f8e35d2a672d398aaacc822daed63b7ebfc0d433ff7b337823316a9 done
+#12 exporting config sha256:810a0973530d5d6cdb6b50702893c80f807c65c51b0cc66ee7f94518025f9f52 done
+#12 exporting attestation manifest sha256:83697d23f8d54b3c61d2d125a369ec3adc71f9a99ed56b15c2c375e19c7a5006 0.0s done
+#12 exporting manifest list sha256:c3bc1fb6a8664bd984e30c473dbecbec86e1dc187bdf6aade57596706659e3db
+#12 exporting manifest list sha256:c3bc1fb6a8664bd984e30c473dbecbec86e1dc187bdf6aade57596706659e3db 0.1s done
+#12 naming to docker.io/library/practice2-native:87dcb5d1b5ad done
+#12 unpacking to docker.io/library/practice2-native:87dcb5d1b5ad 0.0s done
+#12 DONE 0.3s
+

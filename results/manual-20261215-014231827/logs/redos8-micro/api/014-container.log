@@ -1,0 +1,7 @@
+["docker", "container", "inspect", "--format", "{{json .NetworkSettings.Networks}}", "practice2-tls-7fd146771c2a"]
+exit code 0; 0.078s
+--- stdout ---
+{"practice2-net-7fd146771c2a":{"IPAMConfig":null,"Links":null,"Aliases":["tls-server"],"DriverOpts":null,"GwPriority":0,"NetworkID":"042f8bdab690f121c623a68b2fd38e1f50bea90126875eeb4f0ba7a8b110e5ef","EndpointID":"c9848af2d81dc1cba108f21af6e934f53e70aa470a368fa664d28f498d40b8a8","Gateway":"","IPAddress":"172.18.0.3","MacAddress":"e2:15:0b:bc:bc:3a","IPPrefixLen":16,"IPv6Gateway":"","GlobalIPv6Address":"","GlobalIPv6PrefixLen":0,"DNSNames":["practice2-tls-7fd146771c2a","tls-server","bf6db078bbf8"]}}
+
+--- stderr ---
+

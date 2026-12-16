@@ -1,0 +1,7 @@
+["docker", "start", "practice2-native-c016ce825d75"]
+exit code 0; 0.437s
+--- stdout ---
+practice2-native-c016ce825d75
+
+--- stderr ---
+

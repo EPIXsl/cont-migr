@@ -1,0 +1,7 @@
+["docker", "container", "inspect", "--format", "{{.Id}} {{index .Config.Labels \"org.practice2.run\"}}", "practice2-tls-7fd146771c2a"]
+exit code 0; 0.094s
+--- stdout ---
+bf6db078bbf89c06a222a7fd382bfb685913a69064f7f782a0c32dc7a2dc6173 7fd146771c2a
+
+--- stderr ---
+

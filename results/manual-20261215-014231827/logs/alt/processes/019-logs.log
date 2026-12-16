@@ -1,0 +1,7 @@
+["docker", "logs", "practice2-ffmpeg-audio-63e567cae7f1"]
+exit code 0; 0.094s
+--- stdout ---
+audio_bytes=1600 sha256=a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f
+
+--- stderr ---
+

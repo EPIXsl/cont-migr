@@ -1,0 +1,7 @@
+["docker", "start", "practice2-processes-sigterm-63e567cae7f1"]
+exit code 0; 0.579s
+--- stdout ---
+practice2-processes-sigterm-63e567cae7f1
+
+--- stderr ---
+

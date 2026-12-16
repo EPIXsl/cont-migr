@@ -1,0 +1,6 @@
+["docker", "exec", "practice2-tls-286c67ac6838", "python3", "-c", "\nimport socket\nimport sys\n\ntry:\n    with socket.create_connection((\"127.0.0.1\", 8443), timeout=0.5):\n        pass\nexcept OSError:\n    sys.exit(3)\n"]
+exit code 0; 0.250s
+--- stdout ---
+
+--- stderr ---
+

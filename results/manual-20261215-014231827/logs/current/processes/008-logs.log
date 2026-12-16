@@ -1,0 +1,11 @@
+["docker", "logs", "practice2-processes-sigterm-87fe7055b0e0"]
+exit code 0; 0.093s
+--- stdout ---
+parent_ready pid=1 worker_pid=7
+worker_ready pid=7
+parent_term signal=SIGTERM worker_pid=7
+worker_stopped pid=7 signal=SIGTERM
+parent_reaped worker_pid=7 exit_code=0
+
+--- stderr ---
+

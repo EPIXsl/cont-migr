@@ -1,0 +1,7 @@
+["docker", "wait", "practice2-ffmpeg-missing-2730dd9988d6"]
+exit code 0; 0.359s
+--- stdout ---
+127
+
+--- stderr ---
+

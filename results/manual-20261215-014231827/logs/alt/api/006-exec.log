@@ -1,0 +1,7 @@
+["docker", "exec", "practice2-api-286c67ac6838", "python3", "-c", "\nimport http.client\nimport json\nimport sys\n\nclient = http.client.HTTPConnection(\"127.0.0.1\", 8080, timeout=float(sys.argv[2]))\ntry:\n    client.request(\"GET\", sys.argv[1])\n    reply = client.getresponse()\n    print(json.dumps({\"status\": reply.status, \"body\": reply.read(65536).decode(errors=\"replace\")}))\nexcept (OSError, http.client.HTTPException) as exc:\n    print(json.dumps({\"status\": None, \"error\": str(exc)}))\nfinally:\n    client.close()\n", "/health", "5"]
+exit code 0; 0.688s
+--- stdout ---
+{"status": null, "error": "[Errno 111] Connection refused"}
+
+--- stderr ---
+

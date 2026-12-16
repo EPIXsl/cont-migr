@@ -1,0 +1,12 @@
+["docker", "logs", "practice2-api-7fd146771c2a"]
+exit code 0; 0.125s
+--- stdout ---
+listening on 0.0.0.0:8080
+
+--- stderr ---
+127.0.0.1 - - [14/Dec/2026 22:43:22] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 22:43:22] "GET /sum?a=2&b=3 HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 22:43:25] "GET /probe/dns HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 22:43:25] "GET /probe/tls-trusted HTTP/1.1" 200 -
+127.0.0.1 - - [14/Dec/2026 22:43:26] "GET /probe/tls-untrusted HTTP/1.1" 200 -
+

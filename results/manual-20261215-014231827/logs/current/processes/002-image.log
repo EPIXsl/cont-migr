@@ -1,0 +1,7 @@
+["docker", "image", "inspect", "--format", "{\"id\":{{json .Id}},\"size_bytes\":{{json .Size}},\"os\":{{json .Os}},\"architecture\":{{json .Architecture}},\"repo_digests\":{{json (index . \"RepoDigests\")}}}", "practice2-processes:87fe7055b0e0"]
+exit code 0; 0.203s
+--- stdout ---
+{"id":"sha256:66ab82df7841f6cedc551f713f3c6d3319b8bc08e9526faf11d8b95c96c49dcc","size_bytes":864100181,"os":"linux","architecture":"amd64","repo_digests":["practice2-processes@sha256:66ab82df7841f6cedc551f713f3c6d3319b8bc08e9526faf11d8b95c96c49dcc"]}
+
+--- stderr ---
+

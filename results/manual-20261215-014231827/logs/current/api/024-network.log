@@ -1,0 +1,7 @@
+["docker", "network", "rm", "c905edc25c5d076784ecabe05ffb856cfc4d0a352de4d3a05b9320a726009d34"]
+exit code 0; 0.281s
+--- stdout ---
+c905edc25c5d076784ecabe05ffb856cfc4d0a352de4d3a05b9320a726009d34
+
+--- stderr ---
+

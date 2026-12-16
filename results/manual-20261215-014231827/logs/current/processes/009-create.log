@@ -1,0 +1,7 @@
+["docker", "create", "--pull=never", "--label", "org.practice2.run=87fe7055b0e0", "--name", "practice2-ffmpeg-missing-87fe7055b0e0", "--read-only", "--user", "10001", "--network", "none", "practice2-processes:87fe7055b0e0", "audio"]
+exit code 0; 0.188s
+--- stdout ---
+93541cda70bd66a16672f7c0fc3da35b1ed334905989ffe8f43dddb79345ee11
+
+--- stderr ---
+

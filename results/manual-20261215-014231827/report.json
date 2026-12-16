@@ -1,0 +1,1292 @@
+{
+  "run_id": "251449c0cbb3",
+  "started_at": "2026-12-14T22:42:35.234784+00:00",
+  "finished_at": "2026-12-14T22:44:15.598778+00:00",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "architecture": "AMD64",
+    "python": "3.12.10"
+  },
+  "docker": {
+    "version": "29.10.1",
+    "os": "linux",
+    "arch": "amd64"
+  },
+  "exit_code": 0,
+  "counts": {
+    "PASS": 30,
+    "FAIL": 0,
+    "SKIP": 0,
+    "ERROR": 0
+  },
+  "pass_rate": 1.0,
+  "environments": [
+    {
+      "id": "current",
+      "base_image": "redos8-current-base:provided",
+      "required": true,
+      "availability": "available",
+      "base": {
+        "id": "sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878",
+        "size_bytes": 864068105,
+        "os": "linux",
+        "architecture": "amd64",
+        "repo_digests": [
+          "redos8-current-base@sha256:dc89924bbb238d947fcdb318264ae5287a9e59d83affa1b0c85ac50a153ae878"
+        ]
+      },
+      "apps": [
+        {
+          "id": "api",
+          "profile": "api",
+          "run_id": "487494e3a39d",
+          "image": {
+            "id": "sha256:778b342af8b45a14557ed39f59399fdb297f8a60858f3122de5f47d0eb85d074",
+            "size_bytes": 864108922,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-api@sha256:778b342af8b45a14557ed39f59399fdb297f8a60858f3122de5f47d0eb85d074"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-api:487494e3a39d",
+                "--build-arg",
+                "BASE_IMAGE=redos8-current-base:provided",
+                "-f",
+                "C:\\practice2\\apps\\api\\Dockerfile",
+                "C:\\practice2\\apps\\api"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 25.157,
+              "log_path": "logs/current/api/001-build.log",
+              "check": "build",
+              "image": "practice2-api:487494e3a39d",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-tls-fixture:487494e3a39d",
+                "--target",
+                "tls-fixture",
+                "apps/api"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 0.953,
+              "log_path": "logs/current/api/009-build.log",
+              "check": "tls-fixture-build",
+              "image": "practice2-tls-fixture:487494e3a39d",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "native",
+          "profile": "native",
+          "run_id": "c016ce825d75",
+          "image": {
+            "id": "sha256:15824dfc19ed19f42cf671f00afdb75aadeb5cd874ec7c1209482c0fccd8deb2",
+            "size_bytes": 864118782,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-native@sha256:15824dfc19ed19f42cf671f00afdb75aadeb5cd874ec7c1209482c0fccd8deb2"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-native:c016ce825d75",
+                "--build-arg",
+                "BASE_IMAGE=redos8-current-base:provided",
+                "-f",
+                "C:\\practice2\\apps\\native\\Dockerfile",
+                "C:\\practice2\\apps\\native"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 0.906,
+              "log_path": "logs/current/native/001-build.log",
+              "check": "build",
+              "image": "practice2-native:c016ce825d75",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "processes",
+          "profile": "processes",
+          "run_id": "87fe7055b0e0",
+          "image": {
+            "id": "sha256:66ab82df7841f6cedc551f713f3c6d3319b8bc08e9526faf11d8b95c96c49dcc",
+            "size_bytes": 864100181,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-processes@sha256:66ab82df7841f6cedc551f713f3c6d3319b8bc08e9526faf11d8b95c96c49dcc"
+            ]
+          },
+          "variant_images": {
+            "audio": {
+              "id": "sha256:dd96ab2fb0981a6698d691430ef1e22beb0624257a6da9854f93f6257ebc9621",
+              "size_bytes": 1468612998,
+              "os": "linux",
+              "architecture": "amd64",
+              "repo_digests": [
+                "practice2-processes-audio@sha256:dd96ab2fb0981a6698d691430ef1e22beb0624257a6da9854f93f6257ebc9621"
+              ]
+            }
+          },
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes:87fe7055b0e0",
+                "--build-arg",
+                "BASE_IMAGE=redos8-current-base:provided",
+                "-f",
+                "C:\\practice2\\apps\\processes\\Dockerfile",
+                "--target",
+                "processes",
+                "C:\\practice2\\apps\\processes"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 0.922,
+              "log_path": "logs/current/processes/001-build.log",
+              "check": "build",
+              "image": "practice2-processes:87fe7055b0e0",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes-audio:87fe7055b0e0",
+                "--build-arg",
+                "BASE_IMAGE=redos8-current-base:provided",
+                "-f",
+                "C:\\practice2\\apps\\processes\\Dockerfile",
+                "--target",
+                "audio",
+                "C:\\practice2\\apps\\processes"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 0.953,
+              "log_path": "logs/current/processes/013-build.log",
+              "check": "audio-build",
+              "image": "practice2-processes-audio:87fe7055b0e0",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "redos8-micro",
+      "base_image": "registry.red-soft.ru/redos8c/ubi-micro:practice-pinned",
+      "required": false,
+      "availability": "available",
+      "base": {
+        "id": "sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4",
+        "size_bytes": 105018412,
+        "os": "linux",
+        "architecture": "amd64",
+        "repo_digests": [
+          "registry.red-soft.ru/redos8c/ubi-micro@sha256:b2b1b9488c42a872e27b7f14833b78c1dacf91f519fc4afec0807d40730e11d4"
+        ]
+      },
+      "apps": [
+        {
+          "id": "api",
+          "profile": "api",
+          "run_id": "7fd146771c2a",
+          "image": {
+            "id": "sha256:2be7118da1135cfdab92f3047e68fef58d61d40da4607a3fef4ef86d5dad6e78",
+            "size_bytes": 143236105,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-api@sha256:2be7118da1135cfdab92f3047e68fef58d61d40da4607a3fef4ef86d5dad6e78"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-api:7fd146771c2a",
+                "--build-arg",
+                "BASE_IMAGE=registry.red-soft.ru/redos8c/ubi-micro:practice-pinned",
+                "-f",
+                "C:\\practice2\\runtimes\\redos\\Dockerfile",
+                "--target",
+                "api",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.203,
+              "log_path": "logs/redos8-micro/api/001-build.log",
+              "check": "build",
+              "image": "practice2-api:7fd146771c2a",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-tls-fixture:7fd146771c2a",
+                "--target",
+                "tls-fixture",
+                "apps/api"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 0.984,
+              "log_path": "logs/redos8-micro/api/010-build.log",
+              "check": "tls-fixture-build",
+              "image": "practice2-tls-fixture:7fd146771c2a",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "native",
+          "profile": "native",
+          "run_id": "87dcb5d1b5ad",
+          "image": {
+            "id": "sha256:c3bc1fb6a8664bd984e30c473dbecbec86e1dc187bdf6aade57596706659e3db",
+            "size_bytes": 109033294,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-native@sha256:c3bc1fb6a8664bd984e30c473dbecbec86e1dc187bdf6aade57596706659e3db"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-native:87dcb5d1b5ad",
+                "--build-arg",
+                "BASE_IMAGE=registry.red-soft.ru/redos8c/ubi-micro:practice-pinned",
+                "-f",
+                "C:\\practice2\\runtimes\\redos\\Dockerfile",
+                "--target",
+                "native",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.813,
+              "log_path": "logs/redos8-micro/native/001-build.log",
+              "check": "build",
+              "image": "practice2-native:87dcb5d1b5ad",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "processes",
+          "profile": "processes",
+          "run_id": "2730dd9988d6",
+          "image": {
+            "id": "sha256:14d8c340d729a21cee73d4602b2caa4c22b500ffbc73fe0d6ddf16ade041c19a",
+            "size_bytes": 143227696,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-processes@sha256:14d8c340d729a21cee73d4602b2caa4c22b500ffbc73fe0d6ddf16ade041c19a"
+            ]
+          },
+          "variant_images": {
+            "audio": {
+              "id": "sha256:019f4e2f09be586ade098e56eadc2b988d66f67efcfb7fb94a069515f2e45804",
+              "size_bytes": 450048222,
+              "os": "linux",
+              "architecture": "amd64",
+              "repo_digests": [
+                "practice2-processes-audio@sha256:019f4e2f09be586ade098e56eadc2b988d66f67efcfb7fb94a069515f2e45804"
+              ]
+            }
+          },
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes:2730dd9988d6",
+                "--build-arg",
+                "BASE_IMAGE=registry.red-soft.ru/redos8c/ubi-micro:practice-pinned",
+                "-f",
+                "C:\\practice2\\runtimes\\redos\\Dockerfile",
+                "--target",
+                "processes",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.75,
+              "log_path": "logs/redos8-micro/processes/001-build.log",
+              "check": "build",
+              "image": "practice2-processes:2730dd9988d6",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes-audio:2730dd9988d6",
+                "--build-arg",
+                "BASE_IMAGE=registry.red-soft.ru/redos8c/ubi-micro:practice-pinned",
+                "-f",
+                "C:\\practice2\\runtimes\\redos\\Dockerfile",
+                "--target",
+                "audio",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 2.5,
+              "log_path": "logs/redos8-micro/processes/015-build.log",
+              "check": "audio-build",
+              "image": "practice2-processes-audio:2730dd9988d6",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alt",
+      "base_image": "registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+      "required": false,
+      "availability": "available",
+      "base": {
+        "id": "sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+        "size_bytes": 11968820,
+        "os": "linux",
+        "architecture": "amd64",
+        "repo_digests": [
+          "registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80"
+        ]
+      },
+      "apps": [
+        {
+          "id": "api",
+          "profile": "api",
+          "run_id": "286c67ac6838",
+          "image": {
+            "id": "sha256:c51854b22683ce751001b5e0ac1ef50d980debed1a3051e51979324a422455f6",
+            "size_bytes": 52369266,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-api@sha256:c51854b22683ce751001b5e0ac1ef50d980debed1a3051e51979324a422455f6"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-api:286c67ac6838",
+                "--build-arg",
+                "BASE_IMAGE=registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+                "-f",
+                "C:\\practice2\\runtimes\\alt\\Dockerfile",
+                "--target",
+                "api",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 2.422,
+              "log_path": "logs/alt/api/001-build.log",
+              "check": "build",
+              "image": "practice2-api:286c67ac6838",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-tls-fixture:286c67ac6838",
+                "--target",
+                "tls-fixture",
+                "apps/api"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.797,
+              "log_path": "logs/alt/api/010-build.log",
+              "check": "tls-fixture-build",
+              "image": "practice2-tls-fixture:286c67ac6838",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "native",
+          "profile": "native",
+          "run_id": "f458c764b43e",
+          "image": {
+            "id": "sha256:4111c0a0719ab252e457833a17ec73e337ec3a14c3d301186af5551f87a20967",
+            "size_bytes": 15806380,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-native@sha256:4111c0a0719ab252e457833a17ec73e337ec3a14c3d301186af5551f87a20967"
+            ]
+          },
+          "variant_images": {},
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-native:f458c764b43e",
+                "--build-arg",
+                "BASE_IMAGE=registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+                "-f",
+                "C:\\practice2\\runtimes\\alt\\Dockerfile",
+                "--target",
+                "native",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.797,
+              "log_path": "logs/alt/native/001-build.log",
+              "check": "build",
+              "image": "practice2-native:f458c764b43e",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "processes",
+          "profile": "processes",
+          "run_id": "63e567cae7f1",
+          "image": {
+            "id": "sha256:e15235ac6dc3928f227af0d00775fd04d7b6531f3127920a7196499432b71850",
+            "size_bytes": 52304461,
+            "os": "linux",
+            "architecture": "amd64",
+            "repo_digests": [
+              "practice2-processes@sha256:e15235ac6dc3928f227af0d00775fd04d7b6531f3127920a7196499432b71850"
+            ]
+          },
+          "variant_images": {
+            "audio": {
+              "id": "sha256:557d44936900a7ccf66dc09bf8d41b1f627a0392587e0fa3129cfddc018fe9d6",
+              "size_bytes": 199253685,
+              "os": "linux",
+              "architecture": "amd64",
+              "repo_digests": [
+                "practice2-processes-audio@sha256:557d44936900a7ccf66dc09bf8d41b1f627a0392587e0fa3129cfddc018fe9d6"
+              ]
+            }
+          },
+          "builds": [
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes:63e567cae7f1",
+                "--build-arg",
+                "BASE_IMAGE=registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+                "-f",
+                "C:\\practice2\\runtimes\\alt\\Dockerfile",
+                "--target",
+                "processes",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.328,
+              "log_path": "logs/alt/processes/001-build.log",
+              "check": "build",
+              "image": "practice2-processes:63e567cae7f1",
+              "status": "PASS"
+            },
+            {
+              "command": [
+                "docker",
+                "build",
+                "--progress=plain",
+                "-t",
+                "practice2-processes-audio:63e567cae7f1",
+                "--build-arg",
+                "BASE_IMAGE=registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80",
+                "-f",
+                "C:\\practice2\\runtimes\\alt\\Dockerfile",
+                "--target",
+                "audio",
+                "C:\\practice2"
+              ],
+              "return_code": 0,
+              "outcome": "exit code 0",
+              "duration_seconds": 1.359,
+              "log_path": "logs/alt/processes/014-build.log",
+              "check": "audio-build",
+              "image": "practice2-processes-audio:63e567cae7f1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "environment_id": "current",
+      "app_id": "api",
+      "check_id": "health",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "duration_seconds": 1.578,
+      "reason": null,
+      "log_path": "logs/current/api/006-exec.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "api",
+      "check_id": "sum",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "result": 5
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "result": 5
+        }
+      },
+      "duration_seconds": 0.266,
+      "reason": null,
+      "log_path": "logs/current/api/007-exec.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "api",
+      "check_id": "dns",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "host": "tls-server",
+        "addresses": [
+          "172.18.0.3"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "host": "tls-server",
+          "addresses": [
+            "172.18.0.3"
+          ]
+        }
+      },
+      "duration_seconds": 0.25,
+      "reason": null,
+      "log_path": "logs/current/api/014-exec.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "api",
+      "check_id": "tls-trusted",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "status": 200,
+        "body": "practice tls ok"
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "status": 200,
+          "body": "practice tls ok"
+        }
+      },
+      "duration_seconds": 0.25,
+      "reason": null,
+      "log_path": "logs/current/api/015-exec.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "api",
+      "check_id": "tls-untrusted",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "ok": false,
+        "verify_code": [
+          20,
+          21
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "verify_code": 20,
+          "error": "unable to get local issuer certificate"
+        }
+      },
+      "duration_seconds": 0.235,
+      "reason": null,
+      "log_path": "logs/current/api/016-exec.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "native",
+      "check_id": "calculation",
+      "required": true,
+      "status": "PASS",
+      "expected": 268435456,
+      "actual": {
+        "exit_code": 0,
+        "checksum": 268435456,
+        "stdout": "n=512 threads=2 checksum=268435456",
+        "stderr": ""
+      },
+      "duration_seconds": 1.265,
+      "reason": null,
+      "log_path": "logs/current/native/006-logs.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "processes",
+      "check_id": "sigterm",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "parent_pid": 1,
+        "worker_stopped_by": "SIGTERM",
+        "worker_exit_code": 0
+      },
+      "actual": {
+        "exit_code": 0,
+        "worker_pid": 7,
+        "stdout": "parent_ready pid=1 worker_pid=7\nworker_ready pid=7\nparent_term signal=SIGTERM worker_pid=7\nworker_stopped pid=7 signal=SIGTERM\nparent_reaped worker_pid=7 exit_code=0",
+        "stderr": ""
+      },
+      "duration_seconds": 1.14,
+      "reason": null,
+      "log_path": "logs/current/processes/008-logs.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "processes",
+      "check_id": "ffmpeg-missing",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 127,
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "actual": {
+        "exit_code": 127,
+        "stdout": "",
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "duration_seconds": 0.719,
+      "reason": null,
+      "log_path": "logs/current/processes/012-logs.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "processes",
+      "check_id": "ffmpeg-audio",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "audio_bytes=1600 sha256=a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f",
+        "stderr": "",
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "duration_seconds": 2.344,
+      "reason": null,
+      "log_path": "logs/current/processes/018-logs.log"
+    },
+    {
+      "environment_id": "current",
+      "app_id": "processes",
+      "check_id": "ffmpeg-speech-audio",
+      "required": true,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\"sample_rate_hz\": 16000, \"channels\": 1, \"sample_width_bytes\": 2, \"frames\": 4000, \"fragment_durations_ms\": [100.0, 150.0], \"duration_ms\": 250.0, \"fragment_order_ok\": true}",
+        "stderr": "",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "duration_seconds": 1.843,
+      "reason": null,
+      "log_path": "logs/current/processes/022-logs.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "api",
+      "check_id": "health",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "duration_seconds": 1.75,
+      "reason": null,
+      "log_path": "logs/redos8-micro/api/007-exec.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "api",
+      "check_id": "sum",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "result": 5
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "result": 5
+        }
+      },
+      "duration_seconds": 0.343,
+      "reason": null,
+      "log_path": "logs/redos8-micro/api/008-exec.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "api",
+      "check_id": "dns",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "host": "tls-server",
+        "addresses": [
+          "172.18.0.3"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "host": "tls-server",
+          "addresses": [
+            "172.18.0.3"
+          ]
+        }
+      },
+      "duration_seconds": 0.344,
+      "reason": null,
+      "log_path": "logs/redos8-micro/api/015-exec.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "api",
+      "check_id": "tls-trusted",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "status": 200,
+        "body": "practice tls ok"
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "status": 200,
+          "body": "practice tls ok"
+        }
+      },
+      "duration_seconds": 0.39,
+      "reason": null,
+      "log_path": "logs/redos8-micro/api/016-exec.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "api",
+      "check_id": "tls-untrusted",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": false,
+        "verify_code": [
+          20,
+          21
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "verify_code": 20,
+          "error": "unable to get local issuer certificate"
+        }
+      },
+      "duration_seconds": 0.735,
+      "reason": null,
+      "log_path": "logs/redos8-micro/api/017-exec.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "native",
+      "check_id": "calculation",
+      "required": false,
+      "status": "PASS",
+      "expected": 268435456,
+      "actual": {
+        "exit_code": 0,
+        "checksum": 268435456,
+        "stdout": "n=512 threads=2 checksum=268435456",
+        "stderr": ""
+      },
+      "duration_seconds": 1.812,
+      "reason": null,
+      "log_path": "logs/redos8-micro/native/006-logs.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "processes",
+      "check_id": "sigterm",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "parent_pid": 1,
+        "worker_stopped_by": "SIGTERM",
+        "worker_exit_code": 0
+      },
+      "actual": {
+        "exit_code": 0,
+        "worker_pid": 8,
+        "stdout": "parent_ready pid=1 worker_pid=8\nworker_ready pid=8\nparent_term signal=SIGTERM worker_pid=8\nworker_stopped pid=8 signal=SIGTERM\nparent_reaped worker_pid=8 exit_code=0",
+        "stderr": ""
+      },
+      "duration_seconds": 1.906,
+      "reason": null,
+      "log_path": "logs/redos8-micro/processes/010-logs.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "processes",
+      "check_id": "ffmpeg-missing",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 127,
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "actual": {
+        "exit_code": 127,
+        "stdout": "",
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "duration_seconds": 1.172,
+      "reason": null,
+      "log_path": "logs/redos8-micro/processes/014-logs.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "processes",
+      "check_id": "ffmpeg-audio",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "audio_bytes=1600 sha256=a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f",
+        "stderr": "",
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "duration_seconds": 2.094,
+      "reason": null,
+      "log_path": "logs/redos8-micro/processes/020-logs.log"
+    },
+    {
+      "environment_id": "redos8-micro",
+      "app_id": "processes",
+      "check_id": "ffmpeg-speech-audio",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\"sample_rate_hz\": 16000, \"channels\": 1, \"sample_width_bytes\": 2, \"frames\": 4000, \"fragment_durations_ms\": [100.0, 150.0], \"duration_ms\": 250.0, \"fragment_order_ok\": true}",
+        "stderr": "",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "duration_seconds": 3.187,
+      "reason": null,
+      "log_path": "logs/redos8-micro/processes/024-logs.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "api",
+      "check_id": "health",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "status": "ok"
+        }
+      },
+      "duration_seconds": 3.219,
+      "reason": null,
+      "log_path": "logs/alt/api/007-exec.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "api",
+      "check_id": "sum",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "result": 5
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "result": 5
+        }
+      },
+      "duration_seconds": 0.516,
+      "reason": null,
+      "log_path": "logs/alt/api/008-exec.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "api",
+      "check_id": "dns",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "host": "tls-server",
+        "addresses": [
+          "172.18.0.3"
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "host": "tls-server",
+          "addresses": [
+            "172.18.0.3"
+          ]
+        }
+      },
+      "duration_seconds": 0.375,
+      "reason": null,
+      "log_path": "logs/alt/api/015-exec.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "api",
+      "check_id": "tls-trusted",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": true,
+        "status": 200,
+        "body": "practice tls ok"
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": true,
+          "status": 200,
+          "body": "practice tls ok"
+        }
+      },
+      "duration_seconds": 0.39,
+      "reason": null,
+      "log_path": "logs/alt/api/016-exec.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "api",
+      "check_id": "tls-untrusted",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "ok": false,
+        "verify_code": [
+          20,
+          21
+        ]
+      },
+      "actual": {
+        "status": 200,
+        "body": {
+          "ok": false,
+          "verify_code": 20,
+          "error": "unable to get local issuer certificate"
+        }
+      },
+      "duration_seconds": 0.375,
+      "reason": null,
+      "log_path": "logs/alt/api/017-exec.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "native",
+      "check_id": "calculation",
+      "required": false,
+      "status": "PASS",
+      "expected": 268435456,
+      "actual": {
+        "exit_code": 0,
+        "checksum": 268435456,
+        "stdout": "n=512 threads=2 checksum=268435456",
+        "stderr": ""
+      },
+      "duration_seconds": 1.453,
+      "reason": null,
+      "log_path": "logs/alt/native/006-logs.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "processes",
+      "check_id": "sigterm",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "parent_pid": 1,
+        "worker_stopped_by": "SIGTERM",
+        "worker_exit_code": 0
+      },
+      "actual": {
+        "exit_code": 0,
+        "worker_pid": 7,
+        "stdout": "parent_ready pid=1 worker_pid=7\nworker_ready pid=7\nparent_term signal=SIGTERM worker_pid=7\nworker_stopped pid=7 signal=SIGTERM\nparent_reaped worker_pid=7 exit_code=0",
+        "stderr": ""
+      },
+      "duration_seconds": 1.547,
+      "reason": null,
+      "log_path": "logs/alt/processes/009-logs.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "processes",
+      "check_id": "ffmpeg-missing",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 127,
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "actual": {
+        "exit_code": 127,
+        "stdout": "",
+        "stderr": "ffmpeg not found on PATH"
+      },
+      "duration_seconds": 1.094,
+      "reason": null,
+      "log_path": "logs/alt/processes/013-logs.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "processes",
+      "check_id": "ffmpeg-audio",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "audio_bytes=1600 sha256=a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f",
+        "stderr": "",
+        "audio_bytes": 1600,
+        "sha256": "a771e900d7c22703f7c8f8a3499e246f5fe4de1f8245ba9bcf61c102ecb0591f"
+      },
+      "duration_seconds": 1.813,
+      "reason": null,
+      "log_path": "logs/alt/processes/019-logs.log"
+    },
+    {
+      "environment_id": "alt",
+      "app_id": "processes",
+      "check_id": "ffmpeg-speech-audio",
+      "required": false,
+      "status": "PASS",
+      "expected": {
+        "exit_code": 0,
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "actual": {
+        "exit_code": 0,
+        "stdout": "{\"sample_rate_hz\": 16000, \"channels\": 1, \"sample_width_bytes\": 2, \"frames\": 4000, \"fragment_durations_ms\": [100.0, 150.0], \"duration_ms\": 250.0, \"fragment_order_ok\": true}",
+        "stderr": "",
+        "sample_rate_hz": 16000,
+        "channels": 1,
+        "sample_width_bytes": 2,
+        "frames": 4000,
+        "fragment_durations_ms": [
+          100.0,
+          150.0
+        ],
+        "duration_ms": 250.0,
+        "fragment_order_ok": true
+      },
+      "duration_seconds": 1.422,
+      "reason": null,
+      "log_path": "logs/alt/processes/023-logs.log"
+    }
+  ]
+}

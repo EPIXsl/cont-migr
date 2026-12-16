@@ -1,0 +1,7 @@
+["docker", "wait", "practice2-native-c016ce825d75"]
+exit code 0; 0.532s
+--- stdout ---
+0
+
+--- stderr ---
+

@@ -1,0 +1,17 @@
+{
+  "runtime": "docker",
+  "timeouts": {"build": 600, "ready": 30, "test": 30},
+  "environments": [
+    {"id": "current", "base_image": "redos8-current-base:provided", "required": true},
+    {"id": "target", "base_image": "registry.red-soft.ru/redos8c/ubi-micro:practice-pinned", "required": true}
+  ],
+  "apps": [
+    {
+      "id": "product",
+      "profile": "custom",
+      "context": "examples/product",
+      "dockerfile": "Dockerfile",
+      "check_command": ["/bin/sh", "/opt/product/check.sh"]
+    }
+  ]
+}

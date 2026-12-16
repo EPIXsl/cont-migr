@@ -1,0 +1,7 @@
+["docker", "container", "inspect", "--format", "{{.Id}} {{index .Config.Labels \"org.practice2.run\"}}", "practice2-ffmpeg-missing-63e567cae7f1"]
+exit code 0; 0.109s
+--- stdout ---
+9524ca32e566ee28b36f1c1050e34f8eabd15fb2b857617563a7609190bdd259 63e567cae7f1
+
+--- stderr ---
+

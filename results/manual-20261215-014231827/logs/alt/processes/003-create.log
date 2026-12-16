@@ -1,0 +1,7 @@
+["docker", "create", "--pull=never", "--label", "org.practice2.run=63e567cae7f1", "--name", "practice2-processes-sigterm-63e567cae7f1", "--read-only", "--user", "10001", "--network", "none", "practice2-processes:63e567cae7f1"]
+exit code 0; 0.313s
+--- stdout ---
+6ff1d55881977ec00759fb5400ceb8b1cc8c2b5a262b4fbabe861320f60c3a30
+
+--- stderr ---
+

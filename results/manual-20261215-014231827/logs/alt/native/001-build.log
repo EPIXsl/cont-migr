@@ -1,0 +1,61 @@
+["docker", "build", "--progress=plain", "-t", "practice2-native:f458c764b43e", "--build-arg", "BASE_IMAGE=registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80", "-f", "C:\\practice2\\runtimes\\alt\\Dockerfile", "--target", "native", "C:\\practice2"]
+exit code 0; 1.797s
+--- stdout ---
+
+--- stderr ---
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.72kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80
+#2 DONE 0.1s
+
+#3 [internal] load metadata for registry.basealt.ru/c10f-cert/alt@sha256:a6a2368657c5c714ee51f1fe520c14c0ccccb84c724021cd5de86b4e94638f9c
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 [tools 1/3] FROM registry.basealt.ru/c10f-cert/alt@sha256:a6a2368657c5c714ee51f1fe520c14c0ccccb84c724021cd5de86b4e94638f9c
+#5 resolve registry.basealt.ru/c10f-cert/alt@sha256:a6a2368657c5c714ee51f1fe520c14c0ccccb84c724021cd5de86b4e94638f9c 0.1s done
+#5 DONE 0.1s
+
+#6 [target-base 1/1] FROM registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80
+#6 resolve registry.basealt.ru/c10f-cert/distroless-base@sha256:45b9355122c1f65eec90df73a91e8b64f0bc2ce980fdbefb10470cb428022a80 0.1s done
+#6 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 1.58kB 0.0s done
+#4 DONE 0.0s
+
+#7 [native-files 1/3] RUN apt-get install -y gcc10-c++=10.3.1-alt2 libgomp1=10.3.1-alt2 libgomp10-devel=10.3.1-alt2
+#7 CACHED
+
+#8 [native-files 2/3] COPY apps/native/main.cpp /tmp/main.cpp
+#8 CACHED
+
+#9 [tools 2/3] RUN apt-get update && apt-get install -y python3=3.9.25-alt1 ca-certificates=2026.10.22-alt1 binutils
+#9 CACHED
+
+#10 [tools 3/3] COPY runtimes/collect.py /collect.py
+#10 CACHED
+
+#11 [native-files 3/3] RUN g++-10 -O2 -std=c++17 -Wall -Wextra -fopenmp /tmp/main.cpp -o /tmp/app2_native_cpu     && readelf -h -l -d -V --wide /tmp/app2_native_cpu     && python3 /collect.py native /native
+#11 CACHED
+
+#12 [native 1/1] COPY --from=native-files /native/ /
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:62a85843a94f50cfdfb788dceb786398979926e211fb4f3924c76f843e9c5bf3 done
+#13 exporting config sha256:314d3efa20feeb88c13eaf79a04049261c0059c9ebed86fabdfd7fd15b4a6c61 done
+#13 exporting attestation manifest sha256:ef86080b609d30b23669738ee19a8f1b260e0103ff019a57ca42263c57b88aca 0.1s done
+#13 exporting manifest list sha256:4111c0a0719ab252e457833a17ec73e337ec3a14c3d301186af5551f87a20967
+#13 exporting manifest list sha256:4111c0a0719ab252e457833a17ec73e337ec3a14c3d301186af5551f87a20967 0.0s done
+#13 naming to docker.io/library/practice2-native:f458c764b43e done
+#13 unpacking to docker.io/library/practice2-native:f458c764b43e 0.0s done
+#13 DONE 0.3s
+
